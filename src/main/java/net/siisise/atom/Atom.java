@@ -10,7 +10,7 @@ import net.siisise.xml.XDocument;
 import net.siisise.xml.XElement;
 
 /**
- * The Atom Syndication Format と The Atom Publishing Protocol の2種類あるらしい。
+ * RFC 4287 The Atom Syndication Format と RFC 5023 The Atom Publishing Protocol の2種類あるらしい。
  */
 public class Atom {
 
@@ -19,7 +19,7 @@ public class Atom {
     /**
      * Atom を RSS に読み替える
      *
-     * @param ch
+     * @param ch チャンネル
      * @param doc Atom XML
      */
     public void read(Channel ch, XDocument doc) {

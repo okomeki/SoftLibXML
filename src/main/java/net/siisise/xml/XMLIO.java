@@ -29,7 +29,7 @@ public class XMLIO {
         dbFactory.setNamespaceAware(true);
         return dbFactory.newDocumentBuilder();
     }
-    
+
     public static Document readXML(File file) throws SAXException, IOException, ParserConfigurationException {
         DocumentBuilder db = documentBuilder();
         return db.parse(file);
@@ -40,6 +40,14 @@ public class XMLIO {
         return db.parse(in);
     }
 
+    /**
+     * 
+     * @param uri
+     * @return XML Document
+     * @throws javax.xml.parsers.ParserConfigurationException
+     * @throws org.xml.sax.SAXException
+     * @throws java.io.IOException
+     */
     public static Document readXML(URI uri) throws ParserConfigurationException, SAXException, IOException {
 //        URLConnection con = uri.toURL().openConnection();
 //        con.setRequestProperty("Accept", "*/*");
