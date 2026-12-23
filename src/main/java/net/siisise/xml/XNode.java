@@ -1,10 +1,8 @@
 package net.siisise.xml;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import org.w3c.dom.Element;
 import org.w3c.dom.NamedNodeMap;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
@@ -14,59 +12,35 @@ import org.w3c.dom.NodeList;
  *
  * @param <N> Node継承型
  */
-public class XNode<N extends Node> {
+public class XNode<N extends Node> extends Namespace {
 
+    /**
+     * ToDo: dochiraka
+     */
+    Namespace ns;
     N val;
 
-    public XNode(N node) {
+    XNode parent;
+
+    public XNode(Namespace ns, N node) {
+        super(ns);
+        this.ns = ns;
         val = node;
+    }
+    
+    public XNode(N node) {
+        this(Namespace.DEFAULT_NS, node);
     }
 
     public N getNode() {
         return val;
     }
-
-    public static XNode toObj(Node item) {
-        if (item == null) {
-            return null;
-        }
-        short nt = item.getNodeType();
-
-        switch (nt) {
-            case Node.ELEMENT_NODE:
-                return new XElement((Element) item);
-            case Node.TEXT_NODE:
-                return new XText(item);
-            default:
-                return new XNode(item);
-        }
+    
+    public XNode getParent() {
+        return parent;
     }
 
-    /**
-     * null対策
-     *
-     * @param xn XNode
-     * @return Node
-     */
-    public static Node toNode(XNode xn) {
-        return (xn == null) ? null : xn.getNode();
-    }
-
-    /**
-     * List変換.
-     * @param <E>
-     * @param nl XML nodelist
-     * @return Java XNode List
-     */
-    public static <E extends XNode> List<E> toList(NodeList nl) {
-        int len = nl.getLength();
-        List<E> nll = new ArrayList<>(len);
-        for (int i = 0; i < len; i++) {
-            nll.add((E) toObj(nl.item(i)));
-        }
-        return nll;
-    }
-
+    @Override
     public String getNamespaceURI() {
         return val.getNamespaceURI();
     }
@@ -106,6 +80,7 @@ public class XNode<N extends Node> {
 
     /**
      * textContent
+     *
      * @return text content
      */
     public String getTextContent() {
@@ -118,6 +93,7 @@ public class XNode<N extends Node> {
 
     /**
      * List化 child node
+     *
      * @param <E>
      * @return child node list
      */
@@ -127,6 +103,7 @@ public class XNode<N extends Node> {
 
     /**
      * 先頭.
+     *
      * @return 先頭Node
      */
     public XNode getFirstChild() {
@@ -143,8 +120,9 @@ public class XNode<N extends Node> {
 
     /**
      * 特定位置に追加.
+     *
      * @param index
-     * @param node 
+     * @param node
      */
     public void append(int index, XNode node) {
         NodeList nl = val.getChildNodes();
@@ -156,6 +134,11 @@ public class XNode<N extends Node> {
         }
     }
 
+    /**
+     * 
+     * @param newChild 新子要素
+     * @param refChild 参照子要素
+     */
     public void insertBefore(XNode newChild, XNode refChild) {
         val.insertBefore(newChild.getNode(), toNode(refChild));
     }
@@ -165,8 +148,8 @@ public class XNode<N extends Node> {
     }
 
     /**
-     * NamedNodeMap を Java Mapに.
-     * 同じ名前の重複には対応不可.
+     * NamedNodeMap を Java Mapに. 同じ名前の重複には対応不可.
+     *
      * @return Java Map
      */
     public Map<String, String> getAttributes() {
